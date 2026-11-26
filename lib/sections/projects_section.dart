@@ -151,14 +151,133 @@ class _Header extends StatelessWidget {
   }
 }
 
-/// Gradient banner. Swap the gradient for `Image.network(...)` when you have screenshots.
-class _Banner extends StatelessWidget {
+class _Banner extends StatefulWidget {
   const _Banner(this.p);
 
   final Project p;
 
   @override
+  State<_Banner> createState() => _BannerState();
+}
+
+class _BannerState extends State<_Banner> {
+  late final PageController _pageController;
+  int _currentPage = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _pageController = PageController();
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final p = widget.p;
+    if (p.images.isNotEmpty) {
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(12),
+        child: SizedBox(
+          height: 208,
+          width: double.infinity,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              PageView.builder(
+                controller: _pageController,
+                itemCount: p.images.length,
+                onPageChanged: (index) => setState(() => _currentPage = index),
+                itemBuilder: (context, index) => Image.asset(
+                  p.images[index],
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) => Container(
+                    color: AppColors.lowest,
+                    alignment: Alignment.center,
+                    child: Icon(p.icon, size: 72, color: p.accent.faded(.4)),
+                  ),
+                ),
+              ),
+              Positioned(
+                left: 8,
+                top: 0,
+                bottom: 0,
+                child: _CarouselArrow(
+                  icon: Icons.chevron_left,
+                  onPressed: () => _showPage(_currentPage - 1, p.images.length),
+                ),
+              ),
+              Positioned(
+                right: 8,
+                top: 0,
+                bottom: 0,
+                child: _CarouselArrow(
+                  icon: Icons.chevron_right,
+                  onPressed: () => _showPage(_currentPage + 1, p.images.length),
+                ),
+              ),
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: Container(
+                  padding: const EdgeInsets.fromLTRB(12, 22, 12, 9),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Colors.transparent,
+                        Colors.black.withValues(alpha: .68),
+                      ],
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Flexible(child: _BannerLabel(p.bannerLeft)),
+                      const SizedBox(width: 8),
+                      _BannerLabel(p.bannerRight),
+                    ],
+                  ),
+                ),
+              ),
+              Positioned(
+                top: 10,
+                left: 0,
+                right: 0,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    for (var index = 0; index < p.images.length; index++)
+                      GestureDetector(
+                        onTap: () => _showPage(index, p.images.length),
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 180),
+                          width: index == _currentPage ? 18 : 7,
+                          height: 7,
+                          margin: const EdgeInsets.symmetric(horizontal: 3),
+                          decoration: BoxDecoration(
+                            color: index == _currentPage
+                                ? Colors.white
+                                : Colors.white.withValues(alpha: .55),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
     return Container(
       height: 208,
       width: double.infinity,
@@ -207,6 +326,65 @@ class _Banner extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  void _showPage(int index, int itemCount) {
+    final nextIndex = index.clamp(0, itemCount - 1).toInt();
+    _pageController.animateToPage(
+      nextIndex,
+      duration: const Duration(milliseconds: 260),
+      curve: Curves.easeOut,
+    );
+  }
+}
+
+class _CarouselArrow extends StatelessWidget {
+  const _CarouselArrow({required this.icon, required this.onPressed});
+
+  final IconData icon;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: IconButton.filledTonal(
+        onPressed: onPressed,
+        icon: Icon(icon),
+        style: IconButton.styleFrom(
+          backgroundColor: Colors.black.withValues(alpha: .48),
+          foregroundColor: Colors.white,
+          minimumSize: const Size(34, 34),
+          padding: EdgeInsets.zero,
+        ),
+      ),
+    );
+  }
+}
+
+class _BannerLabel extends StatelessWidget {
+  const _BannerLabel(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: AppColors.lowest.faded(.88),
+        borderRadius: BorderRadius.circular(4),
+      ),
+      child: Text(
+        text,
+        style: AppText.mono(
+          11,
+          w: FontWeight.w600,
+          c: AppColors.secondary,
+          ls: 1,
+        ),
+        overflow: TextOverflow.ellipsis,
       ),
     );
   }

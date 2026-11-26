@@ -72,10 +72,41 @@ const projects = [
       'ESC/POS Printing',
       'KDS / CDS',
     ],
+    images: [
+      'assets/images/themarcacher1.webp',
+      'assets/images/themarcacher2.webp',
+      'assets/images/themarcacher3.webp',
+      'assets/images/themarcacher4.webp',
+      'assets/images/themarcacher5.webp',
+    ],
     links: [
       ProjectLink(
         label: 'Google Play',
         url: 'https://play.google.com/store/apps/details?id=com.themar.cashierApp&hl=ar',
+      ),
+    ],
+  ),
+  Project(
+    title: 'ثمار KDS – شاشة المطبخ',
+    subtitle: 'Kitchen Display System',
+    icon: Icons.restaurant_menu,
+    accent: AppColors.tertiary,
+    badge: 'Restaurant App',
+    badgeIcon: Icons.restaurant,
+    bannerLeft: 'KITCHEN DISPLAY SYSTEM',
+    bannerRight: 'GOOGLE PLAY',
+    summary: 'Kitchen display system for Themar',
+    description:
+        'Themar KDS kitchen display app for restaurant operations.',
+    tags: ['KDS', 'Themar'],
+    images: [
+      'assets/images/themarkds1.webp',
+      'assets/images/themarKds2.webp',
+    ],
+    links: [
+      ProjectLink(
+        label: 'Google Play',
+        url: 'https://play.google.com/store/apps/details?id=com.themar.kds',
       ),
     ],
   ),

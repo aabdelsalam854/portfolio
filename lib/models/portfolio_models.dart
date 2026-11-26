@@ -25,6 +25,7 @@ class Project {
     required this.description,
     required this.tags,
     required this.links,
+    this.images = const [],
   });
 
   final String title, subtitle, badge, bannerLeft, bannerRight, summary;
@@ -33,6 +34,7 @@ class Project {
   final Color accent;
   final List<String> tags;
   final List<ProjectLink> links;
+  final List<String> images;
 }
 
 class ProjectLink {

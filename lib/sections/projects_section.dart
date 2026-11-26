@@ -1,3 +1,7 @@
+import 'dart:async';
+import 'dart:math' as math;
+
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import '../core/app_colors.dart';
@@ -162,6 +166,12 @@ class _Banner extends StatefulWidget {
 
 class _BannerState extends State<_Banner> {
   late final PageController _pageController;
+  PageController? _previewPageController;
+  Timer? _zoomTimer;
+  Timer? _dismissTimer;
+  OverlayEntry? _imagePreviewEntry;
+  bool _isHoveringSourceImage = false;
+  bool _isHoveringPreview = false;
   int _currentPage = 0;
 
   @override
@@ -172,6 +182,10 @@ class _BannerState extends State<_Banner> {
 
   @override
   void dispose() {
+    _zoomTimer?.cancel();
+    _dismissTimer?.cancel();
+    _imagePreviewEntry?.remove();
+    _previewPageController?.dispose();
     _pageController.dispose();
     super.dispose();
   }
@@ -188,17 +202,24 @@ class _BannerState extends State<_Banner> {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              PageView.builder(
-                controller: _pageController,
-                itemCount: p.images.length,
-                onPageChanged: (index) => setState(() => _currentPage = index),
-                itemBuilder: (context, index) => Image.asset(
-                  p.images[index],
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) => Container(
-                    color: AppColors.lowest,
-                    alignment: Alignment.center,
-                    child: Icon(p.icon, size: 72, color: p.accent.faded(.4)),
+              ScrollConfiguration(
+                behavior: _CarouselScrollBehavior(),
+                child: PageView.builder(
+                  controller: _pageController,
+                  itemCount: p.images.length,
+                  onPageChanged: _onCarouselPageChanged,
+                  itemBuilder: (context, index) => MouseRegion(
+                    onEnter: (_) => _onSourceImageEnter(),
+                    onExit: (_) => _onSourceImageExit(),
+                    child: Image.asset(
+                      p.images[index],
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) => Container(
+                        color: AppColors.lowest,
+                        alignment: Alignment.center,
+                        child: Icon(p.icon, size: 72, color: p.accent.faded(.4)),
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -332,12 +353,171 @@ class _BannerState extends State<_Banner> {
 
   void _showPage(int index, int itemCount) {
     final nextIndex = index.clamp(0, itemCount - 1).toInt();
-    _pageController.animateToPage(
+    final controller = _previewPageController ?? _pageController;
+    if (!controller.hasClients) return;
+    controller.animateToPage(
       nextIndex,
       duration: const Duration(milliseconds: 260),
       curve: Curves.easeOut,
     );
   }
+
+  void _scheduleImagePreview() {
+    _zoomTimer?.cancel();
+    _zoomTimer = Timer(const Duration(seconds: 1), () {
+      if (!mounted || _imagePreviewEntry != null) return;
+
+      _previewPageController = PageController(initialPage: _currentPage);
+      final overlay = Overlay.of(context, rootOverlay: true);
+      _imagePreviewEntry = OverlayEntry(
+        builder: (overlayContext) {
+          final screenSize = MediaQuery.sizeOf(overlayContext);
+          final maxWidth = (screenSize.width * .82)
+              .clamp(0.0, 900.0)
+              .toDouble();
+          final maxHeight = (screenSize.height * .78)
+              .clamp(0.0, 640.0)
+              .toDouble();
+          final previewWidth = math.min(maxWidth, maxHeight * 16 / 9).toDouble();
+          final previewHeight = previewWidth * 9 / 16;
+
+          return Positioned.fill(
+            child: Center(
+              child: MouseRegion(
+                onEnter: (_) => _onPreviewEnter(),
+                onExit: (_) => _onPreviewExit(),
+                child: Container(
+                  width: previewWidth,
+                  height: previewHeight,
+                  decoration: BoxDecoration(
+                    color: Colors.black,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: .24),
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: .4),
+                        blurRadius: 36,
+                        spreadRadius: 8,
+                      ),
+                    ],
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      ScrollConfiguration(
+                        behavior: _CarouselScrollBehavior(),
+                        child: PageView.builder(
+                          controller: _previewPageController,
+                          itemCount: widget.p.images.length,
+                          onPageChanged: _onPreviewPageChanged,
+                          itemBuilder: (context, index) => Image.asset(
+                            widget.p.images[index],
+                            fit: BoxFit.contain,
+                          ),
+                        ),
+                      ),
+                      Positioned(
+                        left: 8,
+                        top: 0,
+                        bottom: 0,
+                        child: _CarouselArrow(
+                          icon: Icons.chevron_left,
+                          onPressed: () =>
+                              _showPage(_currentPage - 1, widget.p.images.length),
+                        ),
+                      ),
+                      Positioned(
+                        right: 8,
+                        top: 0,
+                        bottom: 0,
+                        child: _CarouselArrow(
+                          icon: Icons.chevron_right,
+                          onPressed: () =>
+                              _showPage(_currentPage + 1, widget.p.images.length),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          );
+        },
+      );
+      overlay.insert(_imagePreviewEntry!);
+    });
+  }
+
+  void _onSourceImageEnter() {
+    _isHoveringSourceImage = true;
+    _dismissTimer?.cancel();
+    _scheduleImagePreview();
+  }
+
+  void _onSourceImageExit() {
+    _isHoveringSourceImage = false;
+    _zoomTimer?.cancel();
+    _zoomTimer = null;
+    if (_imagePreviewEntry != null) {
+      _schedulePreviewDismiss(const Duration(milliseconds: 700));
+    }
+  }
+
+  void _onPreviewEnter() {
+    _isHoveringPreview = true;
+    _dismissTimer?.cancel();
+  }
+
+  void _onPreviewExit() {
+    _isHoveringPreview = false;
+    _schedulePreviewDismiss(const Duration(milliseconds: 100));
+  }
+
+  void _schedulePreviewDismiss(Duration delay) {
+    _dismissTimer?.cancel();
+    _dismissTimer = Timer(delay, () {
+      if (!_isHoveringSourceImage && !_isHoveringPreview) {
+        _hideImagePreview();
+      }
+    });
+  }
+
+  void _hideImagePreview() {
+    _dismissTimer?.cancel();
+    _dismissTimer = null;
+    _imagePreviewEntry?.remove();
+    _imagePreviewEntry = null;
+    _previewPageController?.dispose();
+    _previewPageController = null;
+  }
+
+  void _onCarouselPageChanged(int index) {
+    if (_currentPage != index) setState(() => _currentPage = index);
+    final previewController = _previewPageController;
+    if (previewController != null &&
+        previewController.hasClients &&
+        previewController.page?.round() != index) {
+      previewController.jumpToPage(index);
+    }
+  }
+
+  void _onPreviewPageChanged(int index) {
+    if (_currentPage != index) setState(() => _currentPage = index);
+    if (_pageController.hasClients && _pageController.page?.round() != index) {
+      _pageController.jumpToPage(index);
+    }
+  }
+}
+
+class _CarouselScrollBehavior extends MaterialScrollBehavior {
+  @override
+  Set<PointerDeviceKind> get dragDevices => {
+        ...super.dragDevices,
+        PointerDeviceKind.mouse,
+      };
 }
 
 class _CarouselArrow extends StatelessWidget {

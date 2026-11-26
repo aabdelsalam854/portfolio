@@ -123,6 +123,10 @@ const projects = [
     description:
         'A mobile app for coaches, players, and managers to coordinate schedules, training, contracts, attendance with biometric login, injuries, warnings, club events, and notifications.',
     tags: ['Flutter', 'Team Management', 'Match Schedules', 'Biometric Login', 'Notifications'],
+    images: [
+      'assets/images/SportTeamManager1.webp',
+      'assets/images/SportTeamManager2.webp',
+    ],
     links: [
       ProjectLink(
         label: 'App Store',
@@ -148,6 +152,16 @@ const projects = [
     description:
         'A health app connecting people with healthcare specialists through personalized diet plans, hydration and meal reminders, and real-time in-app chat.',
     tags: ['Flutter', 'Healthcare', 'Diet Planning', 'Reminders', 'Real-Time Chat'],
+    images: [
+      'assets/images/Chefaay1.webp',
+      'assets/images/Chefaay2.webp',
+      'assets/images/Chefaay3.webp',
+      'assets/images/Chefaay4.webp',
+      'assets/images/Chefaay5.webp',
+      'assets/images/Chefaay6.webp',
+      'assets/images/Chefaay7.webp',
+      'assets/images/Chefaay8.webp',
+    ],
     links: [
       ProjectLink(
         label: 'Google Play',
@@ -168,6 +182,14 @@ const projects = [
     description:
         'A local marketplace where people can buy, sell, or rent new and used products, with listings created by the community.',
     tags: ['Flutter', 'Marketplace', 'E-Commerce', 'Product Listings', 'Cross-Platform'],
+    images: [
+      'assets/images/trent1.webp',
+      'assets/images/trent2.webp',
+      'assets/images/trent3.webp',
+      'assets/images/trent4.webp',
+      'assets/images/trent5.png',
+      'assets/images/trent6.png',
+    ],
     links: [
       ProjectLink(label: 'Website', url: 'https://trent.sa/'),
       ProjectLink(

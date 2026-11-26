@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/app_colors.dart';
 
-class Panel extends StatelessWidget {
+class Panel extends StatefulWidget {
   const Panel({
     super.key,
     required this.child,
@@ -17,17 +17,38 @@ class Panel extends StatelessWidget {
   final EdgeInsets padding;
 
   @override
+  State<Panel> createState() => _PanelState();
+}
+
+class _PanelState extends State<Panel> {
+  bool _isHovered = false;
+
+  @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: padding,
-      decoration: BoxDecoration(
-        color: color.faded(.8),
-        borderRadius: BorderRadius.circular(radius),
-        boxShadow: const [
-          BoxShadow(color: Colors.black26, blurRadius: 8, offset: Offset(0, 2)),
-        ],
+    return MouseRegion(
+      onEnter: (_) => setState(() => _isHovered = true),
+      onExit: (_) => setState(() => _isHovered = false),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeOutCubic,
+        padding: widget.padding,
+        transform: Matrix4.translationValues(0, _isHovered ? -4 : 0, 0),
+        decoration: BoxDecoration(
+          color: widget.color.faded(.8),
+          borderRadius: BorderRadius.circular(widget.radius),
+          border: Border.all(
+            color: AppColors.secondary.withValues(alpha: _isHovered ? .2 : 0),
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: _isHovered ? .24 : .13),
+              blurRadius: _isHovered ? 20 : 8,
+              offset: Offset(0, _isHovered ? 8 : 2),
+            ),
+          ],
+        ),
+        child: widget.child,
       ),
-      child: child,
     );
   }
 }

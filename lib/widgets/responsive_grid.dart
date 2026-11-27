@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Equal-width grid built on [Wrap] so children keep their intrinsic height.
 class ResponsiveGrid extends StatelessWidget {

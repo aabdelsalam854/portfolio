@@ -34,9 +34,15 @@ class FooterSection extends StatelessWidget {
                         children: [
                           const PulseDot(color: AppColors.tertiary, size: 10),
                           const SizedBox(width: 12),
-                          Text('FLUTTER DEVELOPER',
-                              style: AppText.mono(12,
-                                  w: FontWeight.w600, c: AppColors.tertiary, ls: 1)),
+                          Text(
+                            'FLUTTER DEVELOPER',
+                            style: AppText.mono(
+                              12,
+                              w: FontWeight.w600,
+                              c: AppColors.tertiary,
+                              ls: 1,
+                            ),
+                          ),
                         ],
                       ),
                       const SizedBox(height: 6),
@@ -47,11 +53,16 @@ class FooterSection extends StatelessWidget {
                     ],
                   ),
                   TextButton.icon(
-                    onPressed: () => openExternalUrl(context, Profile.githubUrl),
+                    onPressed: () =>
+                        openExternalUrl(context, Profile.githubUrl),
                     icon: const Icon(Icons.terminal, size: 16),
-                    label: Text(Profile.github,
-                        style: AppText.mono(11, w: FontWeight.w600)),
-                    style: TextButton.styleFrom(foregroundColor: AppColors.onVariant),
+                    label: Text(
+                      Profile.github,
+                      style: AppText.mono(11, w: FontWeight.w600),
+                    ),
+                    style: TextButton.styleFrom(
+                      foregroundColor: AppColors.onVariant,
+                    ),
                   ),
                 ],
               ),
@@ -61,10 +72,14 @@ class FooterSection extends StatelessWidget {
                 spacing: 24,
                 runSpacing: 8,
                 children: [
-                  Text('© $year ${Profile.name.toUpperCase()} • FLUTTER / DART',
-                      style: AppText.mono(11, w: FontWeight.w600)),
-                  Text('BASED IN: ${Profile.location.toUpperCase()}',
-                      style: AppText.mono(11, w: FontWeight.w600)),
+                  Text(
+                    '© $year ${Profile.name.toUpperCase()} • FLUTTER / DART',
+                    style: AppText.mono(11, w: FontWeight.w600),
+                  ),
+                  Text(
+                    'BASED IN: ${Profile.location.toUpperCase()}',
+                    style: AppText.mono(11, w: FontWeight.w600),
+                  ),
                 ],
               ),
             ],

@@ -17,8 +17,10 @@ class _PulseDotState extends State<PulseDot>
     duration: const Duration(milliseconds: 900),
   )..repeat(reverse: true);
 
-  late final Animation<double> _opacity =
-      Tween<double>(begin: .3, end: 1).animate(_controller);
+  late final Animation<double> _opacity = Tween<double>(
+    begin: .3,
+    end: 1,
+  ).animate(_controller);
 
   @override
   void dispose() {

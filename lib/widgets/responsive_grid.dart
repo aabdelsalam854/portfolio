@@ -17,12 +17,14 @@ class ResponsiveGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (_, constraints) {
-        final itemWidth = (constraints.maxWidth - gap * (columns - 1)) / columns;
+        final itemWidth =
+            (constraints.maxWidth - gap * (columns - 1)) / columns;
         return Wrap(
           spacing: gap,
           runSpacing: gap,
           children: [
-            for (final child in children) SizedBox(width: itemWidth, child: child),
+            for (final child in children)
+              SizedBox(width: itemWidth, child: child),
           ],
         );
       },

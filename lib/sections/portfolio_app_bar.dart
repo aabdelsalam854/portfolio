@@ -30,20 +30,36 @@ class PortfolioAppBar extends StatelessWidget implements PreferredSizeWidget {
           for (final section in PortfolioSection.values)
             TextButton(
               onPressed: () => onNavigate(section),
-              child: Text(section.label, style: AppText.inter(13, c: AppColors.onVariant)),
+              child: Text(
+                section.label,
+                style: AppText.inter(13, c: AppColors.onVariant),
+              ),
             ),
         if (context.isTablet)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: OutlinedButton.icon(
               onPressed: () => onNavigate(PortfolioSection.contact),
-              icon: const Icon(Icons.mail_outline, size: 16, color: AppColors.secondary),
-              label: Text('CONTACT',
-                  style: AppText.mono(11, w: FontWeight.w600, c: AppColors.secondary, ls: 1)),
+              icon: const Icon(
+                Icons.mail_outline,
+                size: 16,
+                color: AppColors.secondary,
+              ),
+              label: Text(
+                'CONTACT',
+                style: AppText.mono(
+                  11,
+                  w: FontWeight.w600,
+                  c: AppColors.secondary,
+                  ls: 1,
+                ),
+              ),
               style: OutlinedButton.styleFrom(
                 backgroundColor: AppColors.low,
                 side: BorderSide(color: AppColors.secondary.faded(.4)),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
               ),
             ),
           ),
@@ -84,20 +100,32 @@ class _Brand extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text.rich(
-                TextSpan(children: [
-                  TextSpan(
-                    text: Profile.name,
-                    style: AppText.mono(11, w: FontWeight.w700, c: AppColors.primary, ls: 1),
-                  ),
-                  TextSpan(
-                    text: ' // ',
-                    style: AppText.mono(11, c: AppColors.outlineVariant),
-                  ),
-                  TextSpan(
-                    text: Profile.role.toUpperCase(),
-                    style: AppText.mono(11, w: FontWeight.w700, c: AppColors.secondary, ls: 1.5),
-                  ),
-                ]),
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: Profile.name,
+                      style: AppText.mono(
+                        11,
+                        w: FontWeight.w700,
+                        c: AppColors.primary,
+                        ls: 1,
+                      ),
+                    ),
+                    TextSpan(
+                      text: ' // ',
+                      style: AppText.mono(11, c: AppColors.outlineVariant),
+                    ),
+                    TextSpan(
+                      text: Profile.role.toUpperCase(),
+                      style: AppText.mono(
+                        11,
+                        w: FontWeight.w700,
+                        c: AppColors.secondary,
+                        ls: 1.5,
+                      ),
+                    ),
+                  ],
+                ),
                 overflow: TextOverflow.ellipsis,
               ),
               const SizedBox(height: 4),

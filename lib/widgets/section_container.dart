@@ -17,10 +17,16 @@ class SectionContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: Breakpoints.maxContentWidth),
+        constraints: const BoxConstraints(
+          maxWidth: Breakpoints.maxContentWidth,
+        ),
         child: Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: context.responsive(mobile: 20.0, tablet: 24.0, desktop: 48.0),
+            horizontal: context.responsive(
+              mobile: 20.0,
+              tablet: 24.0,
+              desktop: 48.0,
+            ),
             vertical: verticalPadding,
           ),
           child: child,

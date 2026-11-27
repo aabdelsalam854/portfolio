@@ -1,58 +1,284 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
+  <!-- Replaced by the --base-href argument of `flutter build`. -->
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Ahmed Abdelsalam — Flutter Developer building cross-platform applications and enterprise POS systems.">
+  <meta name="theme-color" content="#0b1326">
 
-  <!--
-    Uncomment the tag below to lay the app out underneath the parts of the
-    screen that the device obstructs, such as a display cutout, the rounded
-    corners of the screen, or a home indicator.
+  <!-- TODO: set your real domain -->
+  <link rel="canonical" href="https://your-domain.com/">
 
-    Without it, the browser keeps the app clear of them, and `SafeArea` and
-    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
-    screen, and it is up to the app to keep its own content out of the way,
-    which is what `SafeArea` is for.
-  -->
-  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> -->
+  <!-- Social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ahmed Abdelsalam | Flutter Developer">
+  <meta property="og:description" content="Cross-platform applications and enterprise POS systems.">
+  <meta property="og:image" content="https://your-domain.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="Ahmed Abdelsalam">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
   <title>Ahmed Abdelsalam | Flutter Developer</title>
   <link rel="manifest" href="manifest.json">
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Ahmed Abdelsalam",
+   "jobTitle":"Flutter Developer","url":"https://your-domain.com/"}
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --preloader-bg: #0b1326;
+      --preloader-bg-deep: #060e20;
+      --preloader-surface: #131b2e;
+      --preloader-text: #dae2fd;
+      --preloader-muted: #aeb8ce;
+      --preloader-blue: #adc6ff;
+      --preloader-cyan: #5de6ff;
+      --preloader-green: #4edea3;
+    }
+
+    #portfolio-preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: max(24px, env(safe-area-inset-top))
+        max(20px, env(safe-area-inset-right))
+        max(24px, env(safe-area-inset-bottom))
+        max(20px, env(safe-area-inset-left));
+      color: var(--preloader-text);
+      background:
+        radial-gradient(ellipse at 50% 43%, rgb(77 142 255 / 13%), transparent 42%),
+        linear-gradient(145deg, var(--preloader-bg), var(--preloader-bg-deep));
+      opacity: 1;
+      visibility: visible;
+      transition:
+        opacity 460ms cubic-bezier(.22, 1, .36, 1),
+        visibility 0s linear 460ms;
+    }
+
+    #portfolio-preloader.is-hidden {
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .preloader-content {
+      display: flex;
+      width: min(100%, 360px);
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: preloader-enter 650ms cubic-bezier(.22, 1, .36, 1) both;
+    }
+
+    .preloader-mark-wrap {
+      position: relative;
+      display: grid;
+      width: 92px;
+      height: 92px;
+      margin-bottom: 30px;
+      place-items: center;
+    }
+
+    .preloader-orbit {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgb(93 230 255 / 24%);
+      border-top-color: var(--preloader-cyan);
+      border-radius: 50%;
+      animation: preloader-orbit 2.4s linear infinite;
+    }
+
+    .preloader-orbit::after {
+      position: absolute;
+      top: 10px;
+      right: 8px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--preloader-green);
+      box-shadow: 0 0 12px rgb(78 222 163 / 72%);
+      content: "";
+    }
+
+    .preloader-mark {
+      display: grid;
+      width: 68px;
+      height: 68px;
+      place-items: center;
+      border: 1px solid rgb(255 255 255 / 22%);
+      border-radius: 22px;
+      background: linear-gradient(140deg, var(--preloader-blue), var(--preloader-cyan));
+      box-shadow: 0 12px 42px rgb(77 142 255 / 24%);
+      color: var(--preloader-bg-deep);
+      font: 800 25px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: -1.5px;
+    }
+
+    .preloader-name {
+      margin: 0;
+      font: 700 clamp(14px, 4vw, 17px)/1.4 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: .18em;
+    }
+
+    .preloader-role {
+      margin: 9px 0 0;
+      color: var(--preloader-cyan);
+      font: 500 11px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: .16em;
+    }
+
+    .preloader-track {
+      position: relative;
+      width: min(164px, 55vw);
+      height: 3px;
+      margin-top: 32px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: rgb(173 198 255 / 15%);
+    }
+
+    .preloader-track::before {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 38%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--preloader-blue), var(--preloader-cyan), var(--preloader-green));
+      box-shadow: 0 0 14px rgb(93 230 255 / 50%);
+      animation: preloader-progress 1.45s cubic-bezier(.65, 0, .35, 1) infinite;
+      content: "";
+    }
+
+    .preloader-status {
+      min-height: 18px;
+      margin: 15px 0 0;
+      color: var(--preloader-muted);
+      font: 500 11px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: .04em;
+    }
+
+    .preloader-retry {
+      display: none;
+      margin-top: 14px;
+      padding: 9px 15px;
+      border: 1px solid rgb(173 198 255 / 28%);
+      border-radius: 999px;
+      background: var(--preloader-surface);
+      color: var(--preloader-text);
+      cursor: pointer;
+      font: 600 12px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .preloader-retry:hover,
+    .preloader-retry:focus-visible {
+      border-color: var(--preloader-cyan);
+      outline: none;
+    }
+
+    #portfolio-preloader.is-failed .preloader-track::before {
+      width: 100%;
+      animation: none;
+      opacity: .45;
+    }
+
+    #portfolio-preloader.is-failed .preloader-retry {
+      display: inline-flex;
+    }
+
+    @keyframes preloader-orbit { to { transform: rotate(360deg); } }
+
+    @keyframes preloader-progress {
+      0% { transform: translateX(-110%); }
+      55% { transform: translateX(165%); }
+      100% { transform: translateX(330%); }
+    }
+
+    @keyframes preloader-enter {
+      from { opacity: 0; transform: translateY(10px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 480px) {
+      .preloader-mark-wrap { width: 84px; height: 84px; margin-bottom: 26px; }
+      .preloader-mark { width: 62px; height: 62px; border-radius: 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .preloader-orbit { display: none; }
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
+  <div id="portfolio-preloader" role="status" aria-live="polite">
+    <div class="preloader-content">
+      <div class="preloader-mark-wrap" aria-hidden="true">
+        <span class="preloader-orbit"></span>
+        <span class="preloader-mark">AA</span>
+      </div>
+      <p class="preloader-name">AHMED ABDELSALAM</p>
+      <p class="preloader-role">FLUTTER DEVELOPER</p>
+      <div class="preloader-track" aria-hidden="true"></div>
+      <p class="preloader-status" id="preloader-status">Loading portfolio</p>
+      <button class="preloader-retry" id="preloader-retry" type="button">Try again</button>
+    </div>
+  </div>
 
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
-  <script src="flutter_bootstrap.js" async></script>
+  <noscript>Ahmed Abdelsalam — Flutter Developer. Please enable JavaScript to view this portfolio.</noscript>
+
+  <!-- Register lifecycle hooks before Flutter's async bootstrap can run. -->
+  <script>
+    (() => {
+      const preloader = document.getElementById('portfolio-preloader');
+      const status = document.getElementById('preloader-status');
+      const retry = document.getElementById('preloader-retry');
+      if (!preloader) return;
+
+      let failureTimer;
+
+      const showFailure = () => {
+        if (preloader.classList.contains('is-hidden')) return;
+        window.clearTimeout(failureTimer);
+        preloader.classList.add('is-failed');
+        status.textContent = 'The portfolio could not start. Check your connection and try again.';
+      };
+
+      const hidePreloader = () => {
+        window.clearTimeout(failureTimer);
+        preloader.classList.add('is-hidden');
+        preloader.setAttribute('aria-hidden', 'true');
+        window.setTimeout(() => preloader.remove(), 520);
+      };
+
+      failureTimer = window.setTimeout(showFailure, 30000);
+
+      window.addEventListener('flutter-first-frame', hidePreloader, { once: true });
+      document.addEventListener('error', (event) => {
+        if (event.target instanceof HTMLScriptElement) showFailure();
+      }, true);
+      retry?.addEventListener('click', () => window.location.reload());
+    })();
+  </script>
+
+  <script id="flutter-bootstrap" src="flutter_bootstrap.js" async></script>
 </body>
 </html>

@@ -25,8 +25,14 @@ class SectionHeader extends StatelessWidget {
         Wrap(
           spacing: 8,
           children: [
-            Text(kicker, style: AppText.mono(11, w: FontWeight.w600, c: color, ls: 1.2)),
-            Text(subtitle, style: AppText.mono(12, c: AppColors.outlineVariant)),
+            Text(
+              kicker,
+              style: AppText.mono(11, w: FontWeight.w600, c: color, ls: 1.2),
+            ),
+            Text(
+              subtitle,
+              style: AppText.mono(12, c: AppColors.outlineVariant),
+            ),
           ],
         ),
         const SizedBox(height: 6),
@@ -43,7 +49,10 @@ class SectionHeader extends StatelessWidget {
 
     final body = ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
-      child: Text(description, style: AppText.inter(15, c: AppColors.onVariant, h: 1.6)),
+      child: Text(
+        description,
+        style: AppText.inter(15, c: AppColors.onVariant, h: 1.6),
+      ),
     );
 
     return Padding(
@@ -52,7 +61,11 @@ class SectionHeader extends StatelessWidget {
           ? Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [Flexible(child: heading), const SizedBox(width: 24), body],
+              children: [
+                Flexible(child: heading),
+                const SizedBox(width: 24),
+                body,
+              ],
             )
           : Column(
               crossAxisAlignment: CrossAxisAlignment.start,

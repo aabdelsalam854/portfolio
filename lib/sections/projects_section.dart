@@ -26,8 +26,7 @@ class ProjectsSection extends StatelessWidget {
           kicker: 'PROJECTS',
           subtitle: '/// SELECTED FLUTTER APPS',
           title: 'Featured Projects',
-          description:
-              'A selection of mobile products spanning point-of-sale, team management, healthcare, marketplaces, and e-commerce.',
+          description: 'A selection of mobile products spanning point-of-sale, team management, healthcare, marketplaces, and e-commerce.',
           color: AppColors.secondary,
         ),
         ResponsiveGrid(
@@ -83,10 +82,16 @@ class ProjectCard extends StatelessWidget {
                 TextButton.icon(
                   onPressed: () => openExternalUrl(context, link.url),
                   icon: const Icon(Icons.open_in_new, size: 14),
-                  label: Text(link.label, style: AppText.mono(11, w: FontWeight.w600)),
+                  label: Text(
+                    link.label,
+                    style: AppText.mono(11, w: FontWeight.w600),
+                  ),
                   style: TextButton.styleFrom(
                     foregroundColor: AppColors.secondary,
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
                     visualDensity: VisualDensity.compact,
                   ),
                 ),
@@ -125,9 +130,11 @@ class _Header extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(p.title, style: AppText.inter(20, w: FontWeight.w700)),
-                    Text(p.subtitle,
-                        style: AppText.mono(11, c: AppColors.secondary),
-                        overflow: TextOverflow.ellipsis),
+                    Text(
+                      p.subtitle,
+                      style: AppText.mono(11, c: AppColors.secondary),
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ],
                 ),
               ),
@@ -217,7 +224,11 @@ class _BannerState extends State<_Banner> {
                       errorBuilder: (context, error, stackTrace) => Container(
                         color: AppColors.lowest,
                         alignment: Alignment.center,
-                        child: Icon(p.icon, size: 72, color: p.accent.faded(.4)),
+                        child: Icon(
+                          p.icon,
+                          size: 72,
+                          color: p.accent.faded(.4),
+                        ),
                       ),
                     ),
                   ),
@@ -322,26 +333,40 @@ class _BannerState extends State<_Banner> {
               children: [
                 Flexible(
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
                     decoration: BoxDecoration(
                       color: AppColors.lowest.faded(.8),
                       borderRadius: BorderRadius.circular(4),
                     ),
                     child: Text(
                       p.bannerLeft,
-                      style: AppText.mono(11, w: FontWeight.w600, c: AppColors.secondary, ls: 1),
+                      style: AppText.mono(
+                        11,
+                        w: FontWeight.w600,
+                        c: AppColors.secondary,
+                        ls: 1,
+                      ),
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
                 ),
                 const SizedBox(width: 8),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 2,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColors.high,
                     borderRadius: BorderRadius.circular(4),
                   ),
-                  child: Text(p.bannerRight, style: AppText.mono(11, w: FontWeight.w600)),
+                  child: Text(
+                    p.bannerRight,
+                    style: AppText.mono(11, w: FontWeight.w600),
+                  ),
                 ),
               ],
             ),
@@ -378,7 +403,9 @@ class _BannerState extends State<_Banner> {
           final maxHeight = (screenSize.height * .78)
               .clamp(0.0, 640.0)
               .toDouble();
-          final previewWidth = math.min(maxWidth, maxHeight * 16 / 9).toDouble();
+          final previewWidth = math
+              .min(maxWidth, maxHeight * 16 / 9)
+              .toDouble();
           final previewHeight = previewWidth * 9 / 16;
 
           return Positioned.fill(
@@ -425,8 +452,10 @@ class _BannerState extends State<_Banner> {
                         bottom: 0,
                         child: _CarouselArrow(
                           icon: Icons.chevron_left,
-                          onPressed: () =>
-                              _showPage(_currentPage - 1, widget.p.images.length),
+                          onPressed: () => _showPage(
+                            _currentPage - 1,
+                            widget.p.images.length,
+                          ),
                         ),
                       ),
                       Positioned(
@@ -435,8 +464,10 @@ class _BannerState extends State<_Banner> {
                         bottom: 0,
                         child: _CarouselArrow(
                           icon: Icons.chevron_right,
-                          onPressed: () =>
-                              _showPage(_currentPage + 1, widget.p.images.length),
+                          onPressed: () => _showPage(
+                            _currentPage + 1,
+                            widget.p.images.length,
+                          ),
                         ),
                       ),
                     ],
@@ -515,9 +546,9 @@ class _BannerState extends State<_Banner> {
 class _CarouselScrollBehavior extends MaterialScrollBehavior {
   @override
   Set<PointerDeviceKind> get dragDevices => {
-        ...super.dragDevices,
-        PointerDeviceKind.mouse,
-      };
+    ...super.dragDevices,
+    PointerDeviceKind.mouse,
+  };
 }
 
 class _CarouselArrow extends StatelessWidget {
@@ -591,12 +622,17 @@ class _SummaryBox extends StatelessWidget {
             alignment: WrapAlignment.spaceBetween,
             children: [
               Text('PROJECT SUMMARY', style: AppText.mono(11)),
-              Text(p.summary,
-                  style: AppText.mono(12, w: FontWeight.w700, c: p.accent)),
+              Text(
+                p.summary,
+                style: AppText.mono(12, w: FontWeight.w700, c: p.accent),
+              ),
             ],
           ),
           const SizedBox(height: 4),
-          Text(p.description, style: AppText.inter(12, h: 1.5, c: AppColors.onVariant)),
+          Text(
+            p.description,
+            style: AppText.inter(12, h: 1.5, c: AppColors.onVariant),
+          ),
         ],
       ),
     );

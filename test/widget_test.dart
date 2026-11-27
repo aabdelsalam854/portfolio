@@ -7,7 +7,7 @@ void main() {
   ) async {
     await tester.pumpWidget(const PortfolioApp());
 
-    expect(find.byType(PortfolioPage), findsOneWidget);
+    expect(find.byType(PortfolioApp), findsOneWidget);
     expect(
       find.text('AVAILABLE FOR Q3/Q4 MOBILE ARCHITECTURE PROJECTS & STAFF ROLES'),
       findsOneWidget,

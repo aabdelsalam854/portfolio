@@ -16,7 +16,9 @@ class PhoneMockup extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.lowest,
           borderRadius: BorderRadius.circular(48),
-          boxShadow: [BoxShadow(color: AppColors.secondary.faded(.18), blurRadius: 36)],
+          boxShadow: [
+            BoxShadow(color: AppColors.secondary.faded(.18), blurRadius: 36),
+          ],
         ),
         child: Container(
           height: 580,
@@ -109,19 +111,30 @@ class _ScreenBody extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    const Icon(Icons.cloud_done_outlined,
-                        size: 16, color: AppColors.tertiary),
+                    const Icon(
+                      Icons.cloud_done_outlined,
+                      size: 16,
+                      color: AppColors.tertiary,
+                    ),
                     const SizedBox(width: 8),
-                    Text('OFFLINE-FIRST',
-                        style: AppText.mono(10,
-                            w: FontWeight.w700, c: AppColors.tertiary, ls: .8)),
+                    Text(
+                      'OFFLINE-FIRST',
+                      style: AppText.mono(
+                        10,
+                        w: FontWeight.w700,
+                        c: AppColors.tertiary,
+                        ls: .8,
+                      ),
+                    ),
                   ],
                 ),
                 const SizedBox(height: 8),
                 Text('Keep working while offline.', style: AppText.inter(13)),
                 const SizedBox(height: 4),
-                Text('Changes sync when connection returns.',
-                    style: AppText.inter(11, c: AppColors.onVariant)),
+                Text(
+                  'Changes sync when connection returns.',
+                  style: AppText.inter(11, c: AppColors.onVariant),
+                ),
               ],
             ),
           ),
@@ -133,18 +146,30 @@ class _ScreenBody extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    const Icon(Icons.sync_alt, size: 16, color: AppColors.secondary),
+                    const Icon(
+                      Icons.sync_alt,
+                      size: 16,
+                      color: AppColors.secondary,
+                    ),
                     const SizedBox(width: 8),
-                    Text('MASTER–CLIENT POS',
-                        style: AppText.mono(10,
-                            w: FontWeight.w700, c: AppColors.secondary, ls: .5)),
+                    Text(
+                      'MASTER–CLIENT POS',
+                      style: AppText.mono(
+                        10,
+                        w: FontWeight.w700,
+                        c: AppColors.secondary,
+                        ls: .5,
+                      ),
+                    ),
                   ],
                 ),
                 const SizedBox(height: 8),
                 Text('Live device communication', style: AppText.inter(13)),
                 const SizedBox(height: 4),
-                Text('Shelf • WebSocket',
-                    style: AppText.mono(10, c: AppColors.outline)),
+                Text(
+                  'Shelf • WebSocket',
+                  style: AppText.mono(10, c: AppColors.outline),
+                ),
               ],
             ),
             fullWidth: true,
@@ -155,8 +180,14 @@ class _ScreenBody extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('RESTAURANT OPERATIONS',
-                    style: AppText.mono(10, w: FontWeight.w700, c: AppColors.onVariant)),
+                Text(
+                  'RESTAURANT OPERATIONS',
+                  style: AppText.mono(
+                    10,
+                    w: FontWeight.w700,
+                    c: AppColors.onVariant,
+                  ),
+                ),
                 const SizedBox(height: 10),
                 const Wrap(
                   spacing: 6,
@@ -177,14 +208,26 @@ class _ScreenBody extends StatelessWidget {
             AppColors.high,
             Row(
               children: [
-                const Icon(Icons.point_of_sale, size: 18, color: AppColors.primary),
+                const Icon(
+                  Icons.point_of_sale,
+                  size: 18,
+                  color: AppColors.primary,
+                ),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: Text('NearPay • Thermal printing',
-                      style: AppText.inter(11, w: FontWeight.w500)),
+                  child: Text(
+                    'NearPay • Thermal printing',
+                    style: AppText.inter(11, w: FontWeight.w500),
+                  ),
                 ),
-                Text('ZATCA',
-                    style: AppText.mono(10, w: FontWeight.w700, c: AppColors.tertiary)),
+                Text(
+                  'ZATCA',
+                  style: AppText.mono(
+                    10,
+                    w: FontWeight.w700,
+                    c: AppColors.tertiary,
+                  ),
+                ),
               ],
             ),
           ),
@@ -197,7 +240,10 @@ class _ScreenBody extends StatelessWidget {
     return Container(
       width: fullWidth ? double.infinity : null,
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(12)),
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(12),
+      ),
       child: child,
     );
   }
@@ -243,15 +289,25 @@ class _AppHeader extends StatelessWidget {
             color: AppColors.primaryContainer,
             borderRadius: BorderRadius.circular(9),
           ),
-          child: const Icon(Icons.storefront, size: 19, color: AppColors.onPrimary),
+          child: const Icon(
+            Icons.storefront,
+            size: 19,
+            color: AppColors.onPrimary,
+          ),
         ),
         const SizedBox(width: 9),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Themar Cashier', style: AppText.inter(13, w: FontWeight.w600)),
-              Text('Restaurant POS', style: AppText.mono(10, c: AppColors.secondary)),
+              Text(
+                'Themar Cashier',
+                style: AppText.inter(13, w: FontWeight.w600),
+              ),
+              Text(
+                'Restaurant POS',
+                style: AppText.mono(10, c: AppColors.secondary),
+              ),
             ],
           ),
         ),

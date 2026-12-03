@@ -117,6 +117,43 @@ class _ContactInfoState extends State<_ContactInfo> {
           trailing: const SizedBox.shrink(),
         ),
         const SizedBox(height: 8),
+        const SizedBox(height: 12),
+        Text(
+          'FIND ME ONLINE',
+          style: AppText.mono(10, w: FontWeight.w600, c: AppColors.onVariant, ls: 1),
+        ),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            Expanded(
+              child: _SocialContactTile(
+                icon: Icons.chat_outlined,
+                color: const Color(0xFF25D366),
+                title: 'WhatsApp',
+                onTap: () => openExternalUrl(context, Profile.whatsappUrl),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: _SocialContactTile(
+                icon: Icons.facebook,
+                color: const Color(0xFF1877F2),
+                title: 'Facebook',
+                onTap: () => openExternalUrl(context, Profile.facebookUrl),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: _SocialContactTile(
+                icon: Icons.work_outline,
+                color: const Color(0xFF0A66C2),
+                title: 'LinkedIn',
+                onTap: () => openExternalUrl(context, Profile.linkedinUrl),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
         _InfoTile(
           icon: Icons.terminal,
           color: AppColors.primary,
@@ -128,6 +165,55 @@ class _ContactInfoState extends State<_ContactInfo> {
         const SizedBox(height: 24),
         const _LocationCard(),
       ],
+    );
+  }
+}
+
+class _SocialContactTile extends StatelessWidget {
+  const _SocialContactTile({
+    required this.icon,
+    required this.color,
+    required this.title,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final Color color;
+  final String title;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: color,
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        onTap: onTap,
+        mouseCursor: SystemMouseCursors.click,
+        borderRadius: BorderRadius.circular(14),
+        child: Container(
+          height: 88,
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: Colors.white.withValues(alpha: .18)),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, color: Colors.white, size: 25),
+              const SizedBox(height: 7),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  title,
+                  style: AppText.inter(12, w: FontWeight.w700, c: Colors.white),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

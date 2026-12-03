@@ -216,18 +216,23 @@ class _BannerState extends State<_Banner> {
                   itemCount: p.images.length,
                   onPageChanged: _onCarouselPageChanged,
                   itemBuilder: (context, index) => MouseRegion(
+                    cursor: SystemMouseCursors.zoomIn,
                     onEnter: (_) => _onSourceImageEnter(),
                     onExit: (_) => _onSourceImageExit(),
-                    child: Image.asset(
-                      p.images[index],
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) => Container(
-                        color: AppColors.lowest,
-                        alignment: Alignment.center,
-                        child: Icon(
-                          p.icon,
-                          size: 72,
-                          color: p.accent.faded(.4),
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: _openImageViewer,
+                      child: Image.asset(
+                        p.images[index],
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) => Container(
+                          color: AppColors.lowest,
+                          alignment: Alignment.center,
+                          child: Icon(
+                            p.icon,
+                            size: 72,
+                            color: p.accent.faded(.4),
+                          ),
                         ),
                       ),
                     ),
@@ -387,6 +392,20 @@ class _BannerState extends State<_Banner> {
     );
   }
 
+  Future<void> _openImageViewer() async {
+    _zoomTimer?.cancel();
+    _zoomTimer = null;
+    _hideImagePreview();
+    await showDialog<void>(
+      context: context,
+      barrierColor: Colors.black.withValues(alpha: .88),
+      builder: (_) => _ImageViewerDialog(
+        images: widget.p.images,
+        initialPage: _currentPage,
+      ),
+    );
+  }
+
   void _scheduleImagePreview() {
     _zoomTimer?.cancel();
     _zoomTimer = Timer(const Duration(seconds: 1), () {
@@ -540,6 +559,139 @@ class _BannerState extends State<_Banner> {
     if (_pageController.hasClients && _pageController.page?.round() != index) {
       _pageController.jumpToPage(index);
     }
+  }
+}
+
+class _ImageViewerDialog extends StatefulWidget {
+  const _ImageViewerDialog({required this.images, required this.initialPage});
+
+  final List<String> images;
+  final int initialPage;
+
+  @override
+  State<_ImageViewerDialog> createState() => _ImageViewerDialogState();
+}
+
+class _ImageViewerDialogState extends State<_ImageViewerDialog> {
+  late final PageController _pageController;
+  late int _currentPage;
+
+  @override
+  void initState() {
+    super.initState();
+    _currentPage = widget.initialPage;
+    _pageController = PageController(initialPage: widget.initialPage);
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  void _showPage(int offset) {
+    final nextPage = (_currentPage + offset)
+        .clamp(0, widget.images.length - 1)
+        .toInt();
+    _pageController.animateToPage(
+      nextPage,
+      duration: const Duration(milliseconds: 240),
+      curve: Curves.easeOut,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final screenSize = MediaQuery.sizeOf(context);
+    return Dialog(
+      backgroundColor: Colors.transparent,
+      insetPadding: const EdgeInsets.all(20),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: 1100,
+          maxHeight: screenSize.height * .88,
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(16),
+          child: Container(
+            color: const Color(0xFF090B10),
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        '${_currentPage + 1} / ${widget.images.length}',
+                        style: AppText.mono(12, c: AppColors.onVariant),
+                      ),
+                      IconButton(
+                        tooltip: 'Close image',
+                        onPressed: () => Navigator.of(context).pop(),
+                        icon: const Icon(Icons.close, color: Colors.white),
+                      ),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      ScrollConfiguration(
+                        behavior: _CarouselScrollBehavior(),
+                        child: PageView.builder(
+                          controller: _pageController,
+                          itemCount: widget.images.length,
+                          onPageChanged: (index) =>
+                              setState(() => _currentPage = index),
+                          itemBuilder: (context, index) => InteractiveViewer(
+                            minScale: 1,
+                            maxScale: 4,
+                            child: Image.asset(
+                              widget.images[index],
+                              fit: BoxFit.contain,
+                              errorBuilder: (context, error, stackTrace) =>
+                                  const Center(
+                                child: Icon(
+                                  Icons.broken_image_outlined,
+                                  color: Colors.white54,
+                                  size: 48,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      if (widget.images.length > 1) ...[
+                        Positioned(
+                          left: 8,
+                          top: 0,
+                          bottom: 0,
+                          child: _CarouselArrow(
+                            icon: Icons.chevron_left,
+                            onPressed: () => _showPage(-1),
+                          ),
+                        ),
+                        Positioned(
+                          right: 8,
+                          top: 0,
+                          bottom: 0,
+                          child: _CarouselArrow(
+                            icon: Icons.chevron_right,
+                            onPressed: () => _showPage(1),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 

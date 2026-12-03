@@ -1,3 +1,4 @@
+import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/app_colors.dart';
@@ -122,11 +123,22 @@ class _Headline extends StatelessWidget {
           WidgetSpan(
             alignment: PlaceholderAlignment.baseline,
             baseline: TextBaseline.alphabetic,
-            child: ShaderMask(
-              shaderCallback: (rect) => const LinearGradient(
-                colors: [AppColors.primary, AppColors.secondary, AppColors.tertiary],
-              ).createShader(rect),
-              child: Text('Flutter', style: style(Colors.white)),
+            child: AnimatedTextKit(
+              isRepeatingAnimation: true,
+              pause: const Duration(milliseconds: 900),
+              animatedTexts: [
+                ColorizeAnimatedText(
+                  'Flutter',
+                  textStyle: style(),
+                  colors: const [
+                    AppColors.primary,
+                    AppColors.secondary,
+                    AppColors.tertiary,
+                    AppColors.primary,
+                  ],
+                  speed: const Duration(milliseconds: 700),
+                ),
+              ],
             ),
           ),
           const TextSpan(text: ' Applications That Work Everywhere.'),

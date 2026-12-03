@@ -9,6 +9,10 @@ abstract final class Profile {
   static const role = 'Flutter Developer';
   static const email = 'aabdelsalam854@gmail.com';
   static const phone = '01065656764';
+  static const whatsappUrl = 'https://wa.me/201065656764';
+  static const facebookUrl = 'https://www.facebook.com/ahmed.abdelslam.191959';
+  static const linkedinUrl =
+      'https://www.linkedin.com/in/ahmed-abdelsalam-b96588229/';
   static const github = 'github.com/aabdelsalam854';
   static const githubUrl = 'https://github.com/aabdelsalam854';
   static const location = 'Kafr El Sheikh, Egypt';
